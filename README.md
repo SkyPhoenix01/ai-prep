@@ -18,7 +18,7 @@ Ogni giornata ha già un file con le istruzioni nei commenti: cosa studiare, cos
 1. Apri il file della giornata e leggi i commenti in cima.
 2. Implementa le funzioni senza cambiarne nomi e parametri, perché i test li usano.
 3. Quando hai finito **cancella la riga `DA_FARE = True`**. Finché c'è, la giornata risulta "da fare" e i suoi test vengono saltati.
-4. Fai il commit con il giorno all'inizio del messaggio (es. `S1G2: totali per categoria`) e il push entro le 23:15.
+4. Fai il commit con il giorno all'inizio del messaggio (es. `S1G2: totali per categoria`) e il push.
 
 ## Test
 
@@ -27,7 +27,7 @@ uv run pytest                 # tutti i test (dopo `uv init` + `uv add --dev pyt
 uv run --with pytest --with pydantic --with httpx --with fastapi pytest   # prima di S1G4
 ```
 
-Ogni sera alle 23:29 un controllo automatico esegue i test, spunta nel piano le giornate superate e annota l'esito nel registro.
+A ogni push GitHub Actions esegue subito i test (tab **Actions** della repo; se falliscono arriva una email). Inoltre ogni ora, dalle 9 alle 23, un controllo di Claude rilancia i test, spunta nel piano le giornate superate e annota l'esito nel registro.
 
 ## Regole
 
