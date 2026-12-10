@@ -42,7 +42,7 @@ def totali_per_categoria(percorso_csv: str) -> dict[str, float]:
     ris: dict[str, float] = {}
     with open(percorso_csv, newline="", encoding="utf-8") as f:
         for riga in csv.DictReader(f):
-            ris[str(riga["categoria"])] = round(ris.get(riga["categoria"]) + float(riga["importo"]), 2)
+            ris[str(riga["categoria"])] = round(ris.get(riga["categoria"], 0) + float(riga["importo"]), 2)
     return ris
 
 
