@@ -36,12 +36,17 @@ COME VERIFICARE
 """
 import csv
 
-DA_FARE = True  # <-- cancella questa riga quando l'esercizio e' finito
-
-
 def totali_per_categoria(percorso_csv: str) -> dict[str, float]:
     """Versione con i cicli for: scorri le righe e accumula i totali in un dizionario."""
-    raise NotImplementedError
+
+    ris: dict[str, float] = {}
+    with open(percorso_csv, newline="", encoding="utf-8") as f:
+        for riga in csv.DictReader(f):
+            if riga["categoria"] in ris:
+                ris[str(riga["categoria"])] += float(riga["importo"])
+            else:
+                ris[str(riga["categoria"])] = float(riga["importo"])
+    return ris
 
 
 def totali_per_categoria_comprehension(percorso_csv: str) -> dict[str, float]:
@@ -51,7 +56,15 @@ def totali_per_categoria_comprehension(percorso_csv: str) -> dict[str, float]:
     poi costruisci il dizionario con una dict comprehension che per ogni
     categoria somma gli importi delle righe di quella categoria.
     """
-    raise NotImplementedError
+    ris: dict[str, float] = {}
+
+    with open(percorso_csv, newline="", encoding="utf-8") as f:
+        file = list(csv.DictReader(f))
+        categorie = {i["categoria"] for i in file}
+        ris = {c: sum([float(x["importo"]) for x in file if x["categoria"] == c]) for c in categorie}
+
+    return ris
+    
 
 
 if __name__ == "__main__":
