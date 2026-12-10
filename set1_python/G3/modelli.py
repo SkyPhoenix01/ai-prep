@@ -37,25 +37,23 @@ COME VERIFICARE
 """
 from pydantic import BaseModel, Field
 
-DA_FARE = True  # <-- cancella questa riga quando l'esercizio e' finito
-
-
 class Prodotto(BaseModel):
-    # TODO: campi nome, prezzo, categoria con i vincoli descritti sopra
-    pass
-
+    nome: str = Field(min_length=1)
+    prezzo: float = Field(gt=0)
+    categoria: str
 
 class RigaOrdine(BaseModel):
-    # TODO: campi prodotto e quantita
-    pass
+    prodotto: Prodotto
+    quantita: int = Field(ge=1)
 
 
 class Ordine(BaseModel):
-    # TODO: campi id e righe
+    id: int
+    righe: list[RigaOrdine]
 
     def totale(self) -> float:
         """Somma di prezzo * quantita di tutte le righe, arrotondata a 2 decimali."""
-        raise NotImplementedError
+        return round(sum(i.prodotto.prezzo * i.quantita for i in self.righe), 2)
 
 
 if __name__ == "__main__":
