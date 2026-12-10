@@ -18,7 +18,7 @@ In piu' devi scrivere tu almeno 2 test tuoi in set1_python/G6/test_*.py.
 import pytest
 from fastapi.testclient import TestClient
 
-from conftest import ROOT, carica
+from conftest import ROOT, carica, da_fare
 
 FILE = "set1_python/G6/app.py"
 
@@ -73,7 +73,8 @@ def test_dati_non_validi(client, dati):
 
 def test_hai_scritto_test_tuoi():
     cartella = ROOT / "set1_python/G6"
-    if not (cartella / "app.py").exists():
-        pytest.skip("Esercizio non ancora presente")
+    app = cartella / "app.py"
+    if not app.exists() or da_fare(app):
+        pytest.skip("Esercizio non ancora fatto")
     tuoi = list(cartella.glob("test_*.py"))
     assert tuoi, "Aggiungi almeno 2 test tuoi in set1_python/G6/test_*.py"
