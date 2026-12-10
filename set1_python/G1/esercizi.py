@@ -23,8 +23,8 @@ PARALLELI CON C#
     - f-string: f"Totale: {totale}" e' come $"Totale: {totale}".
 """
 import datetime
-
-DA_FARE = True  # <-- cancella questa riga quando l'esercizio e' finito
+import re
+  # <-- cancella questa riga quando l'esercizio e' finito
 
 
 def fizzbuzz(n: int) -> list[str]:
@@ -38,7 +38,22 @@ def fizzbuzz(n: int) -> list[str]:
 
     Suggerimento: parti da `risultato = []` e usa `risultato.append(...)`.
     """
-    raise NotImplementedError
+
+    ris: list[str] = []
+
+    for i in range(1, n + 1):
+        if i % 3 == 0 and i % 5 == 0: 
+            ris.append("FizzBuzz")
+            continue
+        if i % 3 == 0:
+            ris.append("Fizz")
+            continue
+        if i % 5 == 0:
+            ris.append("Buzz")
+            continue
+        ris.append(str(i))
+
+    return ris
 
 
 def calcola_iva(imponibile: float, aliquota: float = 22) -> float:
@@ -52,7 +67,8 @@ def calcola_iva(imponibile: float, aliquota: float = 22) -> float:
     Suggerimento: la funzione built-in round(valore, 2).
     `aliquota: float = 22` e' un parametro con valore di default, come in C#.
     """
-    raise NotImplementedError
+
+    return round((imponibile * aliquota)/100, 2)
 
 
 def parse_data(testo: str) -> datetime.date:
@@ -66,7 +82,21 @@ def parse_data(testo: str) -> datetime.date:
     Suggerimento: datetime.datetime.strptime(testo, "%d/%m/%Y").date()
     e' l'equivalente di DateTime.ParseExact. Solleva gia' ValueError da sola.
     """
-    raise NotImplementedError
+    pattern = re.compile(r"^\d{2}/\d{2}/\d{4}$")
+
+    if not pattern.fullmatch(testo):
+        raise ValueError("Formato non consentito")
+
+    day = int(testo[0:2])
+    month = int(testo[3:5])
+    year = int(testo[6:])
+
+    if day > 30 and month in [11, 4, 6, 9]: raise ValueError("data non valida")
+    if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+        if month == 2 and day > 29: raise ValueError("data non valida")
+    elif month == 2 and day > 28: raise ValueError("data non valida")
+
+    return datetime.datetime.strptime(testo, "%d/%m/%Y").date()
 
 
 # Questo blocco gira solo se esegui il file direttamente (come un Main di prova).
