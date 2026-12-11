@@ -40,15 +40,21 @@ COME VERIFICARE
     uv run pytest tests/set1/test_g4.py
 """
 import json
-
-DA_FARE = True  # <-- cancella questa riga quando l'esercizio e' finito
-
+import modelli
 
 def trasforma_file(percorso_input: str, percorso_output: str) -> None:
     """Legge la lista di prodotti da percorso_input e scrive il riepilogo per categoria
     in percorso_output. Non restituisce nulla."""
-    raise NotImplementedError
 
+    riepilogo: dict[str, modelli.Prodotto] = {}
+
+    with open(percorso_input, 'r') as f:
+        prodotti: list[modelli.Prodotto] = json.load(f)
+        categorie = [p.get("categoria") for p in prodotti]
+        riepilogo = {c: {'conteggio': sum(1 for p in prodotti if p.get('categoria') == c), 'totale': sum(p.get('prezzo') for p in prodotti if p.get('categoria') == c)} for c in categorie}
+
+    with open(percorso_output, 'w') as f:
+        json.dump(riepilogo, f, indent=2)
 
 if __name__ == "__main__":
     # Crea a mano un prodotti.json in questa cartella per provare.
