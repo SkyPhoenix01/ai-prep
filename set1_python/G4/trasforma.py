@@ -46,13 +46,17 @@ def trasforma_file(percorso_input: str, percorso_output: str) -> None:
     """Legge la lista di prodotti da percorso_input e scrive il riepilogo per categoria
     in percorso_output. Non restituisce nulla."""
 
-    riepilogo: dict[str, modelli.Prodotto] = {}
+    riepilogo: dict[str, modelli.RiepilogoCat] = {}
 
     with open(percorso_input, 'r') as f:
         prodotti: list[modelli.Prodotto] = json.load(f)
-        categorie = [p.get("categoria") for p in prodotti]
-        riepilogo = {c: {'conteggio': sum(1 for p in prodotti if p.get('categoria') == c), 'totale': sum(p.get('prezzo') for p in prodotti if p.get('categoria') == c)} for c in categorie}
-
+        for p in prodotti:
+            voce: [str, modelli.RiepilogoCat] = riepilogo.setdefault(p["categoria"], {"conteggio": 0, "totale": 0.0})
+            voce["conteggio"] += 1
+            voce["totale"] += p["prezzo"]
+        for voce in riepilogo.values():
+            voce["totale"] = round(voce["totale"], 2)
+        
     with open(percorso_output, 'w') as f:
         json.dump(riepilogo, f, indent=2)
 
