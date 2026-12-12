@@ -40,13 +40,22 @@ import asyncio
 
 import httpx
 
-DA_FARE = True  # <-- cancella questa riga quando l'esercizio e' finito
-
+async def call_api(url, client):
+    response = await client.get(url)
+    response.raise_for_status()
+    return response.json()
 
 async def scarica_tutti(urls: list[str], client: httpx.AsyncClient | None = None) -> list[dict]:
     """Scarica tutti gli URL in parallelo e restituisce i JSON nello stesso ordine."""
-    raise NotImplementedError
 
+    if client is not None:
+        return await asyncio.gather(*(call_api(u, client) for u in urls))
+        
+
+    
+    async with httpx.AsyncClient() as client:
+        return await asyncio.gather(*(call_api(u, client) for u in urls))
+        
 
 if __name__ == "__main__":
     URLS = [
