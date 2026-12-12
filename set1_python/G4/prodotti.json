@@ -1,0 +1,5 @@
+[
+{"nome": "Mela", "prezzo": 0.5, "categoria": "frutta"},
+{"nome": "Pera", "prezzo": 0.7, "categoria": "frutta"},
+{"nome": "Latte", "prezzo": 1.29, "categoria": "latticini"}
+]
