@@ -48,38 +48,54 @@ import sqlite3
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, Field
 
-DA_FARE = True  # <-- cancella questa riga quando l'esercizio e' finito
-
 app = FastAPI(title="API Spese")
-
-
 class SpesaIn(BaseModel):
     """Il body di POST /spese. TODO: aggiungi i vincoli (importo > 0)."""
     descrizione: str
-    importo: float
+    importo: float = Field(gt=0)
     categoria: str
 
+def exist(cur, id: int) -> bool:
+    cur.execute("SELECT EXISTS(SELECT 1 FROM spese WHERE id = ?)", (id,))
+    exists = cur.fetchone()[0]
+    return bool(exists)
 
 def connessione() -> sqlite3.Connection:
     """Apre la connessione al database indicato da SPESE_DB e crea la tabella se manca."""
-    raise NotImplementedError
-
+    SPESE_DB = os.environ.get("SPESE_DB", "spese.db")
+    conn = sqlite3.connect(SPESE_DB)
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    cur.execute("CREATE TABLE IF NOT EXISTS spese(id INTEGER PRIMARY KEY, descrizione TEXT NOT NULL, importo REAL NOT NULL, categoria TEXT NOT NULL)")
+    conn.commit()
+    return cur
 
 @app.post("/spese", status_code=201)
 def crea_spesa(spesa: SpesaIn) -> dict:
-    raise NotImplementedError
+    cur = connessione()
+    cur.execute("INSERT INTO spese(descrizione, importo, categoria) VALUES (?, ?, ?)", (spesa.descrizione, spesa.importo, spesa.categoria))
+    cur.connection.commit()
+    return {"id": cur.lastrowid, **spesa.model_dump()}
 
 
 @app.get("/spese")
 def elenca_spese() -> list[dict]:
-    raise NotImplementedError
-
+    cur = connessione()
+    cur.execute("SELECT * FROM spese")
+    return [dict(riga) for riga in cur.fetchall()]
 
 @app.get("/spese/{spesa_id}")
 def leggi_spesa(spesa_id: int) -> dict:
-    raise NotImplementedError
-
+    cur = connessione()
+    if (not exist(cur, spesa_id)): raise HTTPException(status_code=404, detail="Spesa non trovata")
+    res = cur.execute("SELECT * FROM spese WHERE id = ?", (spesa_id,))
+    return dict(res.fetchone())
 
 @app.delete("/spese/{spesa_id}", status_code=204)
 def elimina_spesa(spesa_id: int) -> Response:
-    raise NotImplementedError
+    cur = connessione()
+    if (not exist(cur, spesa_id)): raise HTTPException(status_code=404, detail="Spesa non trovata")
+    cur.execute("DELETE FROM spese WHERE id = ?", (spesa_id,))
+    cur.connection.commit()
+    return Response(status_code=204)
+
