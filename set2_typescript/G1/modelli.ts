@@ -22,23 +22,32 @@
  *   `npx tsc --noEmit --strict` senza errori, interfacce Prodotto e Ordine presenti.
  */
 
-export const DA_FARE = true; // <-- cancella questa riga quando l'esercizio e' finito
-
 export interface Prodotto {
   // TODO: nome (string), prezzo (number), categoria (string)
+  nome: string,
+  prezzo: number,
+  categoria: string
 }
 
 export interface RigaOrdine {
   // TODO: prodotto (Prodotto), quantita (number)
+  prodotto: Prodotto,
+  quantita: number
 }
 
 export interface Ordine {
   // TODO: id (number), righe (RigaOrdine[])
+  id: number,
+  righe: RigaOrdine[]
 }
 
 /** Somma di prezzo * quantita, arrotondata a 2 decimali (come Ordine.totale() in Python). */
 export function totale(ordine: Ordine): number {
-  throw new Error("Da implementare");
+  let ris: number = 0;
+  ordine.righe.forEach(r => {
+    ris += r.quantita * r.prodotto.prezzo
+  })
+  return Number(ris.toFixed(2));
 }
 
 /**
@@ -48,5 +57,12 @@ export function totale(ordine: Ordine): number {
  * (Per curiosita': la libreria zod fa in TS quello che Pydantic fa in Python.)
  */
 export function validaProdotto(dati: unknown): Prodotto {
-  throw new Error("Da implementare");
+  if (!(typeof dati === "object" && dati !== null && 
+      "nome" in dati && typeof dati.nome == "string" &&
+      "prezzo" in dati && typeof dati.prezzo == "number" &&
+      "categoria" in dati && typeof dati.categoria == "string")) throw new Error("dati is invalid")
+  if (dati.nome == "" || dati["nome"] == null) throw new Error("nome vuoto");
+  if (dati.prezzo <= 0) throw new Error("prezzo non valido");
+
+  return {nome: dati.nome, prezzo: dati.prezzo, categoria: dati.categoria}
 }
