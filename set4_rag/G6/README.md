@@ -14,7 +14,7 @@ un assistente che **risponde sui tuoi documenti** (RAG) e **compie azioni** tram
 ## Cosa fare
 1. `SPEC.md` + `CLAUDE.md` prima di scrivere codice (come in S2G3).
 2. Costruiscilo con Claude Code, rivedendo ogni diff.
-3. Test: almeno quelli della valutazione di S4G5 adattati al progetto.
+3. Sicurezza: documenti cifrati con chiave esterna come in S4G5; test con KMS finto e almeno 5 domande di prova con la risposta attesa.
 4. Pubblica online (Vercel + Render/Railway). Metti un limite di spesa sulla chiave API!
 5. Sostituisci questo README con quello del progetto:
    - cosa fa e per chi
