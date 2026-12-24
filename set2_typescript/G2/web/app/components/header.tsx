@@ -4,11 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./themeToggle";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/ciao", label: "Ciao" },
-];
-
 export function Header() {
   const pathname = usePathname();
 
@@ -16,16 +11,20 @@ export function Header() {
     <header className="sticky top-0 z-10 px-4 pt-4">
       <div className="glass mx-auto flex h-14 w-full max-w-5xl items-center justify-between rounded-full px-6">
         <nav className="flex items-center gap-6 text-sm tracking-tight">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className="focusRing rounded-full text-muted transition-colors hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className="focusRing rounded-full text-muted transition-colors hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+          >
+            Home
+          </Link>
+          <Link
+            href="/ciao"
+            aria-current={pathname === "/ciao" ? "page" : undefined}
+            className="focusRing rounded-full text-muted transition-colors hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+          >
+            Ciao
+          </Link>
         </nav>
         <ThemeToggle />
       </div>
