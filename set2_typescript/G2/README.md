@@ -1,7 +1,5 @@
 # S2G2 — React/Next.js in un'ora + primi passi con Claude Code
 
-**Stato:** DA_FARE = True  ← cancella questa riga quando hai finito
-
 ## Obiettivo
 Capire abbastanza React e Next.js da leggere il codice che genera l'AI, e iniziare a usare Claude Code.
 
