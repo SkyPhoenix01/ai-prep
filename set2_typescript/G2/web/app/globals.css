@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --glassTint {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --glassBorder {
+  syntax: "*";
+  inherits: false;
+}
+
+:root {
+  color-scheme: light;
+  --background: #eef0f6;
+  --foreground: #171717;
+  --muted: #3f3f46;
+  --border: rgb(255 255 255 / 0.6);
+  --glass: rgb(255 255 255 / 0.45);
+  --glassStrong: rgb(23 23 23 / 0.82);
+  --glassOutline: rgb(0 0 0 / 0.16);
+  --glassHighlight: rgb(255 255 255 / 0.8);
+  --glassShade: rgb(0 0 0 / 0.06);
+  --glassShadow: rgb(31 38 135 / 0.12);
+  --blobOne: #c7d2fe;
+  --blobTwo: #fbcfe8;
+  --blobThree: #a5f3fc;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0f;
+  --foreground: #ededed;
+  --muted: #b4b4bd;
+  --border: rgb(255 255 255 / 0.14);
+  --glass: rgb(255 255 255 / 0.07);
+  --glassStrong: rgb(237 237 237 / 0.88);
+  --glassOutline: rgb(255 255 255 / 0.26);
+  --glassHighlight: rgb(255 255 255 / 0.22);
+  --glassShade: rgb(0 0 0 / 0.3);
+  --glassShadow: rgb(0 0 0 / 0.45);
+  --blobOne: rgb(67 56 202 / 0.45);
+  --blobTwo: rgb(162 28 175 / 0.32);
+  --blobThree: rgb(14 116 144 / 0.38);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@utility glass {
+  background-color: var(--glassTint, var(--glass));
+  border: 1px solid var(--glassBorder, var(--border));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 var(--glassHighlight),
+    inset 0 -1px 0 var(--glassShade),
+    0 8px 32px var(--glassShadow);
+}
+
+@utility glassStrong {
+  --glassTint: var(--glassStrong);
+}
+
+@utility glassOutlined {
+  --glassBorder: var(--glassOutline);
+}
+
+@utility focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(at 12% 18%, var(--blobOne) 0, transparent 45%),
+      radial-gradient(at 88% 8%, var(--blobTwo) 0, transparent 42%),
+      radial-gradient(at 72% 88%, var(--blobThree) 0, transparent 48%);
+    background-attachment: fixed;
+    color: var(--foreground);
+  }
+}
