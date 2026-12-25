@@ -1,6 +1,6 @@
 # S2G3 — Il metodo: dalla specifica al codice
 
-**Stato:** DA_FARE = True  ← cancella questa riga quando hai finito
+
 
 ## Obiettivo
 Usare Claude Code come lo userebbe un senior: prima la specifica e il piano, poi il codice.

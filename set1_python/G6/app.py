@@ -46,9 +46,16 @@ import os
 import sqlite3
 
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="API Spese")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3001", "http://127.0.0.1:3001"],
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type"],
+)
 class SpesaIn(BaseModel):
     """Il body di POST /spese. TODO: aggiungi i vincoli (importo > 0)."""
     descrizione: str
